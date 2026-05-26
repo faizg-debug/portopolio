@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz.Dev // Portofolio Profesional</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#09090b',
+                        darkCard: '#18181b',
+                        accentPurp: '#a855f7',
+                        accentPink: '#ec4899',
+                        accentGreen: '#10b981',
+                        accentOrange: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glowing & Smooth Effects */
+        .glow-hover:hover {
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-green {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-orange {
+            background: linear-gradient(135deg, #f97316 0%, #facc15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-zinc-100 font-sans selection:bg-purple-500 selection:text-white overflow-x-hidden min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-darkBg/80 backdrop-blur-md border-b border-zinc-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center font-display font-extrabold text-xl shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-all" id="logo-icon">
+                    F
+                </div>
+                <span class="font-display font-bold text-lg tracking-wider bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent group-hover:text-purple-400 transition-colors">FAIZ<span class="text-purple-500" id="logo-dot">.DEV</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#hero" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200">Beranda</a>
+                <a href="#skills" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200">Keahlian</a>
+                <a href="#experience" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200">Pengalaman</a>
+                <a href="#blog" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200">Dokumentasi</a>
+                <a href="#guestbook" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200">Hubungi Saya</a>
+            </div>
+
+            <!-- Accent/Vibes Customizer -->
+            <div class="flex items-center space-x-4">
+                <div class="relative group">
+                    <button id="vibes-btn" class="bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs px-3 py-2 rounded-xl flex items-center gap-2 transition-all">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse" id="vibes-indicator"></span>
+                        <span class="hidden sm:inline">Tema: </span><span id="current-vibes-text" class="font-bold">Cyberpunk</span>
+                    </button>
+                    <!-- Dropdown Theme -->
+                    <div class="absolute right-0 mt-2 w-48 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl p-2 hidden group-hover:block hover:block z-50 animate-fade-in">
+                        <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold px-3 py-1.5">Ubah Aksen Warna</p>
+                        <button onclick="changeVibes('cyber')" class="w-full text-left text-xs px-3 py-2 rounded-lg hover:bg-zinc-800 flex items-center gap-2 text-purple-400">
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span> Cyberpunk (Ungu)
+                        </button>
+                        <button onclick="changeVibes('lime')" class="w-full text-left text-xs px-3 py-2 rounded-lg hover:bg-zinc-800 flex items-center gap-2 text-emerald-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Matrix (Emerald)
+                        </button>
+                        <button onclick="changeVibes('sunset')" class="w-full text-left text-xs px-3 py-2 rounded-lg hover:bg-zinc-800 flex items-center gap-2 text-orange-400">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span> Retro (Sunset)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden text-zinc-400 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-darkBg px-6 py-4 space-y-4 absolute w-full left-0 shadow-lg">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block text-zinc-400 hover:text-white transition-colors">Beranda</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block text-zinc-400 hover:text-white transition-colors">Keahlian</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block text-zinc-400 hover:text-white transition-colors">Pengalaman</a>
+            <a href="#blog" onclick="toggleMobileMenu()" class="block text-zinc-400 hover:text-white transition-colors">Dokumentasi</a>
+            <a href="#guestbook" onclick="toggleMobileMenu()" class="block text-zinc-400 hover:text-white transition-colors">Hubungi Saya</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <!-- Background Decorative Blur Blobs -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-purple-600/10 blur-[100px] -z-10 animate-pulse transition-all duration-1000" id="blob-1"></div>
+        <div class="absolute bottom-1/4 right-10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-pink-600/10 blur-[120px] -z-10 animate-pulse delay-700 transition-all duration-1000" id="blob-2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center space-x-2 bg-zinc-900 border border-zinc-800 w-fit px-4 py-1.5 rounded-full mx-auto lg:mx-0">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500" id="status-dot"></span>
+                    </span>
+                    <span class="text-xs font-semibold text-zinc-300">Terbuka Untuk Kolaborasi Profesional! 🔥</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-7xl tracking-tight leading-tight text-white">
+                    Halo! Saya <span class="text-gradient" id="hero-name">Faiz</span>,<br>
+                    <span class="text-zinc-400">Pengembang Web</span> Profesional.
+                </h1>
+
+                <!-- Professional Introduction -->
+                <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Selamat datang di portofolio digital saya. Platform ini saya rancang sebagai wadah dokumentasi seluruh karya terbaik, proses belajar, serta kontribusi saya di bidang pengembangan teknologi web modern. Mari berkolaborasi menciptakan produk digital yang berdampak luas.
+                </p>
+
+                <!-- Interactive Call to Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#guestbook" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 font-bold hover:opacity-90 hover:scale-[1.02] shadow-lg shadow-purple-500/20 active:scale-95 transition-all text-center flex items-center justify-center gap-2" id="cta-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Hubungi / Ikuti Saya
+                    </a>
+                    <a href="#skills" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/50 font-semibold active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+                        Lihat Keahlian <i class="fa-solid fa-arrow-down-long text-zinc-500"></i>
+                    </a>
+                </div>
+
+                <!-- Statistics Highlights -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-zinc-800/80 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-white">3+</p>
+                        <p class="text-xs text-zinc-500">Tahun Pengalaman</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-white">15+</p>
+                        <p class="text-xs text-zinc-500">Proyek Selesai</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-white">100%</p>
+                        <p class="text-xs text-zinc-500">Dedikasi Kerja</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Interactive Visual / Code Card -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
+                    <!-- Outer neon border layer -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-purple-600 to-pink-500 rounded-3xl rotate-6 opacity-40 blur-lg group-hover:rotate-12 transition-all duration-500" id="visual-glow"></div>
+                    <!-- Core card body -->
+                    <div class="absolute inset-0 bg-zinc-900 border border-zinc-800/80 rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl transition-all duration-300 group-hover:scale-[1.01]">
+                        <!-- Card Header -->
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            </div>
+                            <span class="text-[10px] font-mono text-zinc-500">developer.ts</span>
+                        </div>
+                        
+                        <!-- Visual representation / Icon -->
+                        <div class="my-auto flex flex-col items-center justify-center space-y-4 py-6">
+                            <div class="w-24 h-24 rounded-full bg-zinc-800 flex items-center justify-center text-4xl border border-zinc-700/50 shadow-inner group-hover:rotate-12 transition-transform duration-500">
+                                <i class="fa-solid fa-laptop-code text-gradient" id="visual-icon"></i>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="font-display font-bold text-lg text-white">Faiz_Dev.tsx</h3>
+                                <p class="text-xs text-zinc-400">Spesialis Frontend & Integrasi Sistem</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="bg-zinc-950/80 rounded-xl p-3 border border-zinc-800/60">
+                            <code class="text-[10px] sm:text-xs text-purple-400 block font-mono" id="hero-code-block">
+                                <span class="text-zinc-500">const</span> dev = {
+                                <span class="pl-2 block">status: <span class="text-green-400">"Aktif"</span>,</span>
+                                <span class="pl-2 block">fokus: <span class="text-cyan-400">"React & UI/UX Modern"</span></span>
+                                };
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skillset Section -->
+    <section id="skills" class="py-24 relative border-t border-zinc-900 bg-zinc-950/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-500" id="skills-tag">KOMPETENSI TEKNIS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                    Keahlian Utama Yang <br><span class="text-gradient" id="skills-heading">Saya Kuasai</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Berikut adalah representasi teknologi, kerangka kerja, serta alat penunjang yang biasa saya gunakan dalam menyelesaikan proyek secara profesional.
+                </p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1: UI Frameworks -->
+                <div class="bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-purple-500/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl font-bold mb-6 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Desain UI & HTML5</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                        Menguasai Tailwind CSS, CSS modern, serta HTML5 untuk menyajikan tata letak antarmuka yang presisi, adaptif, dan responsif.
+                    </p>
+                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-[95%] rounded-full" id="progress-html"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[10px] text-zinc-500">Tingkat Kemahiran</span>
+                        <span class="text-xs font-bold text-purple-400">95%</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2: JavaScript -->
+                <div class="bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-pink-500/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl font-bold mb-6 group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">JavaScript (ES6+)</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                        Memahami secara mendalam konsep manipulasi DOM, pemrograman asinkronus, serta manajemen memori pada JavaScript modern.
+                    </p>
+                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-[85%] rounded-full" id="progress-js"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[10px] text-zinc-500">Tingkat Kemahiran</span>
+                        <span class="text-xs font-bold text-pink-400">85%</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3: Frameworks -->
+                <div class="bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-purple-500/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl font-bold mb-6 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-react"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">React.js / Next.js</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                        Mampu mengimplementasikan Single Page Application (SPA) yang optimal dengan manajemen state yang terstruktur dan dinamis.
+                    </p>
+                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-[80%] rounded-full" id="progress-react"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[10px] text-zinc-500">Tingkat Kemahiran</span>
+                        <span class="text-xs font-bold text-purple-400">80%</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 4: Tools -->
+                <div class="bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-pink-500/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl font-bold mb-6 group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-git-alt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Git & Alur Deployment</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                        Terbiasa berkolaborasi menggunakan Version Control System (Git) serta mengimplementasikan integrasi CI/CD pada platform Vercel atau Netlify.
+                    </p>
+                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-[90%] rounded-full" id="progress-git"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[10px] text-zinc-500">Tingkat Kemahiran</span>
+                        <span class="text-xs font-bold text-pink-400">90%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Skill Matcher Tool -->
+            <div class="mt-12 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white">Butuh Solusi Spesifik untuk Proyek Anda?</h4>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Pilihlah salah satu kebutuhan di samping kanan, saya akan merekomendasikan solusi teknologi yang paling efisien.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="matchSkill('landing')" class="skill-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-4 py-2 rounded-xl text-xs font-bold transition-all border border-zinc-700 active:scale-95">Landing Page</button>
+                        <button onclick="matchSkill('webapp')" class="skill-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-4 py-2 rounded-xl text-xs font-bold transition-all border border-zinc-700 active:scale-95">Aplikasi Web</button>
+                        <button onclick="matchSkill('ecommerce')" class="skill-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-4 py-2 rounded-xl text-xs font-bold transition-all border border-zinc-700 active:scale-95">E-Commerce</button>
+                    </div>
+                </div>
+                <!-- Dynamic match result container -->
+                <div id="skill-match-result" class="mt-6 p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/60 hidden transition-all">
+                    <p class="text-xs font-semibold text-purple-400 uppercase tracking-widest mb-1">🔥 Solusi Teknologi yang Direkomendasikan:</p>
+                    <p class="text-sm text-zinc-200 font-medium" id="skill-match-text">Menggunakan framework React dan Tailwind CSS agar website responsif, estetik, dan berkecepatan tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 relative border-t border-zinc-900 bg-zinc-950/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-500" id="xp-tag">RIWAYAT PROFESIONAL</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                    Karir & Pengalaman <br><span class="text-gradient" id="xp-heading">Kerja yang Terpercaya</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Berikut adalah lintasan karir dan komitmen kerja saya dalam berkontribusi pada beberapa perusahaan dan proyek skala nasional serta global.
+                </p>
+            </div>
+
+            <!-- Timeline Elements -->
+            <div class="max-w-3xl mx-auto relative border-l-2 border-zinc-800 pl-6 sm:pl-10 space-y-12">
+                <!-- Experience Item 1 -->
+                <div class="relative group">
+                    <!-- Dot -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-darkBg shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-all duration-300 timeline-dot"></div>
+                    <!-- Card content -->
+                    <div class="bg-zinc-900/40 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white group-hover:text-purple-400 transition-colors">Frontend Developer Senior</h3>
+                                <p class="text-sm text-zinc-400">Startup Kreatif Digital • <span class="text-purple-400 font-semibold text-xs">Full-Time</span></p>
+                            </div>
+                            <span class="text-xs bg-zinc-800 px-3 py-1.5 rounded-xl border border-zinc-700/50 text-zinc-300 w-fit">2024 - Sekarang</span>
+                        </div>
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                            Memimpin tim pengembang antarmuka dalam merancang dashboard administrator yang fungsional, responsif, dan stabil. Berhasil mempercepat waktu pemuatan website hingga 40% melalui teknik optimasi rendering aset digital.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">ReactJS</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">TypeScript</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">TailwindCSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative group">
+                    <!-- Dot -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-darkBg group-hover:scale-125 transition-all duration-300 timeline-dot"></div>
+                    <!-- Card content -->
+                    <div class="bg-zinc-900/40 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white group-hover:text-purple-400 transition-colors">Pengembang Web Lepas (Freelancer)</h3>
+                                <p class="text-sm text-zinc-400">Upwork & Fiverr • <span class="text-purple-400 font-semibold text-xs">Jarak Jauh / Remote</span></p>
+                            </div>
+                            <span class="text-xs bg-zinc-800 px-3 py-1.5 rounded-xl border border-zinc-700/50 text-zinc-300 w-fit">2022 - 2024</span>
+                        </div>
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                            Bekerja secara independen dalam membangun serta merestrukturisasi landing page klien berskala internasional. Melatih komunikasi profesional serta manajemen waktu di bawah tenggat waktu yang ketat.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">HTML/CSS</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">Vite JS</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative group">
+                    <!-- Dot -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-darkBg group-hover:scale-125 transition-all duration-300 timeline-dot"></div>
+                    <!-- Card content -->
+                    <div class="bg-zinc-900/40 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white group-hover:text-purple-400 transition-colors">Praktik Kerja Antarmuka (Internship)</h3>
+                                <p class="text-sm text-zinc-400">Software House "BisaSelesai" • <span class="text-purple-400 font-semibold text-xs">Magang</span></p>
+                            </div>
+                            <span class="text-xs bg-zinc-800 px-3 py-1.5 rounded-xl border border-zinc-700/50 text-zinc-300 w-fit">2021 - 2022</span>
+                        </div>
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                            Membantu pengembang senior melakukan penataan kode CSS, mempelajari alur Git kerja tim secara mendalam, serta membantu penyelesaian bug visual minor demi kepuasan klien.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">Bootstrap</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">jQuery</span>
+                            <span class="text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md text-zinc-500 font-bold border border-zinc-800">Git Basics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Jurnal Section -->
+    <section id="blog" class="py-24 relative border-t border-zinc-900 bg-zinc-950/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-500" id="blog-tag">DOKUMENTASI DAN CATATAN</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                    Catatan Kegiatan <br>& <span class="text-gradient" id="blog-heading">Dokumentasi Harian</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Wadah berbagi gagasan, tips pemrograman, tren teknologi terkini, serta pengalaman keseharian saya dalam industri teknologi informasi.
+                </p>
+            </div>
+
+            <!-- Blog Filter Tags -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="blog-filters">
+                <button onclick="filterBlog('all')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-500 text-white transition-all shadow-md shadow-purple-500/10" id="filter-all">Semua</button>
+                <button onclick="filterBlog('coding')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-all" id="filter-coding">Teknologi</button>
+                <button onclick="filterBlog('lifestyle')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-all" id="filter-lifestyle">Manajemen</button>
+                <button onclick="filterBlog('gaming')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-all" id="filter-gaming">Produktif</button>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid">
+                <!-- Blog Post 1: Coding -->
+                <div class="blog-card bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 shadow-xl" data-category="coding">
+                    <div class="h-48 w-full bg-gradient-to-tr from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-code text-5xl text-purple-400/50 absolute group-hover:scale-125 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 text-[10px] bg-purple-500 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider">Teknologi</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-[11px] text-zinc-500 block mb-2 font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> 10 Mei 2026</span>
+                            <h3 class="font-display font-extrabold text-xl text-white mb-3 hover:text-purple-400 cursor-pointer transition-colors" onclick="openBlogModal('coding-1')">Mengapa Tailwind CSS Menjadi Solusi Utama Pengembangan Web Modern</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                                Membandingkan efisiensi penulisan utilitas kelas inline Tailwind CSS terhadap penggunaan kode CSS konvensional dalam menunjang skalabilitas tata letak antarmuka.
+                            </p>
+                        </div>
+                        <button onclick="openBlogModal('coding-1')" class="mt-6 text-xs text-purple-400 hover:text-pink-400 font-bold flex items-center gap-2 group transition-colors">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2: Lifestyle -->
+                <div class="blog-card bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 shadow-xl" data-category="lifestyle">
+                    <div class="h-48 w-full bg-gradient-to-tr from-amber-900 via-orange-900 to-red-900 flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-mug-hot text-5xl text-orange-400/50 absolute group-hover:scale-125 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 text-[10px] bg-orange-500 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider">Manajemen</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-[11px] text-zinc-500 block mb-2 font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> 05 Mei 2026</span>
+                            <h3 class="font-display font-extrabold text-xl text-white mb-3 hover:text-purple-400 cursor-pointer transition-colors" onclick="openBlogModal('lifestyle-1')">Strategi Efektif Bagi Pengembang untuk Menghindari Kejenuhan Kerja (Burnout)</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                                Membaca tips praktis serta manajemen kesehatan fisik dan mental yang dapat menunjang stabilitas kinerja jangka panjang di depan layar monitor.
+                            </p>
+                        </div>
+                        <button onclick="openBlogModal('lifestyle-1')" class="mt-6 text-xs text-purple-400 hover:text-pink-400 font-bold flex items-center gap-2 group transition-colors">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3: Gaming -->
+                <div class="blog-card bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 shadow-xl" data-category="gaming">
+                    <div class="h-48 w-full bg-gradient-to-tr from-cyan-900 via-blue-900 to-indigo-900 flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-gamepad text-5xl text-cyan-400/50 absolute group-hover:scale-125 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 text-[10px] bg-cyan-500 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider">Produktif</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-[11px] text-zinc-500 block mb-2 font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> 28 April 2026</span>
+                            <h3 class="font-display font-extrabold text-xl text-white mb-3 hover:text-purple-400 cursor-pointer transition-colors" onclick="openBlogModal('gaming-1')">Pengaruh Stimulasi Motorik Halus Terhadap Peningkatan Kecepatan Mengetik</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                                Membahas korelasi antara aktivitas koordinasi gerak jari jemari pada simulasi gim interaktif dengan efisiensi mengetik pintasan keyboard saat menulis baris program.
+                            </p>
+                        </div>
+                        <button onclick="openBlogModal('gaming-1')" class="mt-6 text-xs text-purple-400 hover:text-pink-400 font-bold flex items-center gap-2 group transition-colors">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook / Sapa Gue Section (Contact & Engagement) -->
+    <section id="guestbook" class="py-24 relative border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact info & Call To Action -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-purple-500" id="contact-tag">KONTAK RESPONSif</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                        Mari Berdiskusi atau <br><span class="text-gradient" id="contact-heading">Tinggalkan Pesan Anda</span>
+                    </h2>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        Apabila Anda tertarik untuk bekerja sama dalam merealisasikan ide digital yang inovatif, silakan hubungi kontak resmi saya di bawah atau tinggalkan salam perkenalan Anda pada buku tamu digital.
+                    </p>
+
+                    <!-- Fast Contact Info cards -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center space-x-4 bg-zinc-900/40 border border-zinc-800/80 p-4 rounded-2xl hover:border-zinc-700 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-zinc-500 font-bold uppercase">Kirim Surel / Email</p>
+                                <a href="mailto:faiz@gue.dev" class="text-sm font-semibold text-zinc-200 hover:text-purple-400 transition-colors">faiz@gue.dev</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 bg-zinc-900/40 border border-zinc-800/80 p-4 rounded-2xl hover:border-zinc-700 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-zinc-500 font-bold uppercase">Instagram Resmi</p>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-zinc-200 hover:text-pink-400 transition-colors">@faiz.guedev</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guestbook Form & Live Feed -->
+                <div class="lg:col-span-7 bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-zinc-800/80 pb-4">
+                        <h3 class="font-display font-bold text-lg text-white">Buku Tamu Digital (Guestbook)</h3>
+                        <span class="text-xs text-zinc-500" id="guestbook-counter">0 Pesan Masuk</span>
+                    </div>
+
+                    <!-- Input Form -->
+                    <form id="guestbook-form" onsubmit="submitGuestbook(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1.5 font-bold" for="visitor-name">Nama Lengkap *</label>
+                                <input type="text" id="visitor-name" required placeholder="Contoh: Budi Santoso" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-purple-500 transition-all text-white placeholder-zinc-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1.5 font-bold" for="visitor-status">Profesi / Status *</label>
+                                <select id="visitor-status" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-purple-500 transition-all text-white">
+                                    <option value="Siswa/Mahasiswa">Siswa / Mahasiswa</option>
+                                    <option value="Web Developer">Web Developer</option>
+                                    <option value="Pengunjung">Umum / Pengunjung</option>
+                                    <option value="Klien Potensial">Klien Potensial</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-bold" for="visitor-message">Pesan / Salam Perkenalan *</label>
+                            <textarea id="visitor-message" required rows="3" placeholder="Tuliskan pesan atau saran Anda secara formal di sini..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-purple-500 transition-all text-white placeholder-zinc-600 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold py-3.5 rounded-xl hover:opacity-95 hover:scale-[1.01] active:scale-[0.99] transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-signature"></i> Kirim Pesan Buku Tamu
+                        </button>
+                    </form>
+
+                    <!-- Guestbook Entries List -->
+                    <div class="space-y-3 max-h-60 overflow-y-auto pr-2 mt-4" id="guestbook-list">
+                        <!-- Dynamic list populated by javascript -->
+                        <div class="text-center py-6 text-zinc-500 text-xs italic" id="guestbook-empty-state">
+                            Belum ada pesan yang tersimpan. Jadilah orang pertama yang mengirimkan salam!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 bg-zinc-950/80 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="font-display font-bold text-lg text-white">FAIZ<span class="text-purple-500">.DEV</span></span>
+                <p class="text-xs text-zinc-500 mt-1">Dibuat dengan dedikasi tinggi, dedikasi penuh ketelitian, dan teknologi web termutakhir.</p>
+            </div>
+            
+            <!-- Social Media Icon Lists -->
+            <div class="flex items-center space-x-4">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors">
+                    <i class="fa-brands fa-github text-sm"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors">
+                    <i class="fa-brands fa-tiktok text-sm"></i>
+                </a>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors">
+                    <i class="fa-brands fa-discord text-sm"></i>
+                </a>
+            </div>
+            
+            <p class="text-xs text-zinc-600">© 2026 Faiz Dev. Hak cipta dilindungi undang-undang.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Reading Blogs -->
+    <div id="blog-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-scale-up">
+            <!-- Modal Header / Thumbnail -->
+            <div id="modal-banner" class="h-48 sm:h-60 w-full bg-gradient-to-r from-purple-800 to-pink-800 flex items-center justify-center relative">
+                <button onclick="closeBlogModal()" class="absolute top-4 right-4 bg-black/60 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-center p-6 text-white">
+                    <span id="modal-category" class="text-[10px] bg-white/20 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Kategori</span>
+                    <h2 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-snug">Judul Blog Disini</h2>
+                </div>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex items-center space-x-3 text-xs text-zinc-500 border-b border-zinc-800 pb-4">
+                    <span><i class="fa-regular fa-calendar-days mr-1.5"></i> <span id="modal-date">01 Jan 2026</span></span>
+                    <span>•</span>
+                    <span><i class="fa-regular fa-clock mr-1.5"></i> <span id="modal-readtime">5 Mins Read</span></span>
+                </div>
+                
+                <div id="modal-body" class="text-zinc-300 text-sm sm:text-base leading-relaxed space-y-4">
+                    <!-- Dynamic Body Content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Container for beautiful non-blocking alerts -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 pointer-events-none"></div>
+
+    <script>
+        // Themes database configs
+        const vibesConfigs = {
+            cyber: {
+                primaryGradients: ['from-purple-600', 'to-pink-500'],
+                accentColorClass: 'text-gradient',
+                accentHex: '#a855f7',
+                logoDotClass: 'text-purple-500',
+                statusDotClass: 'bg-purple-500',
+                tagClass: 'text-purple-500',
+                blobs: ['bg-purple-600/10', 'bg-pink-600/10'],
+                name: 'Cyberpunk'
+            },
+            lime: {
+                primaryGradients: ['from-emerald-600', 'to-blue-500'],
+                accentColorClass: 'text-gradient-green',
+                accentHex: '#10b981',
+                logoDotClass: 'text-emerald-500',
+                statusDotClass: 'bg-emerald-500',
+                tagClass: 'text-emerald-500',
+                blobs: ['bg-emerald-600/10', 'bg-blue-600/10'],
+                name: 'Matrix'
+            },
+            sunset: {
+                primaryGradients: ['from-orange-500', 'to-yellow-500'],
+                accentColorClass: 'text-gradient-orange',
+                accentHex: '#f97316',
+                logoDotClass: 'text-orange-500',
+                statusDotClass: 'bg-orange-500',
+                tagClass: 'text-orange-500',
+                blobs: ['bg-orange-600/10', 'bg-yellow-600/10'],
+                name: 'Retro'
+            }
+        };
+
+        // Static Mock Data for blog contents
+        const blogDb = {
+            'coding-1': {
+                title: 'Mengapa Tailwind CSS Menjadi Solusi Utama Pengembangan Web Modern',
+                category: 'Teknologi',
+                date: '10 Mei 2026',
+                readtime: '4 Mins Read',
+                bannerGradient: 'from-indigo-950 via-purple-950 to-pink-950',
+                content: `
+                    <p>Salam sejahtera untuk Anda sekalian. Pada ulasan kali ini, saya ingin mendiskusikan efisiensi penulisan utilitas kelas dari Tailwind CSS dibandingkan dengan metode manual konvensional yang biasa kita tulis dalam dokumen CSS mandiri.</p>
+                    <p>Dalam fase awal merintis pengembangan web, penyusunan tata letak antarmuka yang presisi kerap kali memakan waktu pengerjaan yang signifikan akibat kendala tumpang tindih visual, penamaan kelas yang kurang terstruktur, atau ketidakselarasan antar modul CSS.</p>
+                    <h4 class="font-display font-bold text-white text-base mt-4">1. Solusi Penamaan Kelas yang Terstandarisasi</h4>
+                    <p>Dengan menerapkan utility-first framework seperti Tailwind, pengembang tidak lagi dibebani tugas mendefinisikan nama kelas yang kompleks (seperti <code>.btn-primary-v2-main</code>). Seluruh properti gaya visual ditulis langsung dalam kerangka dokumen.</p>
+                    <h4 class="font-display font-bold text-white text-base mt-4">2. Kemudahan Implementasi Responsif</h4>
+                    <p>Tailwind menyediakan pengubah modifikasi media query yang sangat efisien, seperti <code>md:grid-cols-2</code> atau <code>lg:p-8</code>. Keberadaannya mampu mereduksi penulisan kode tambahan yang rawan terjadi inkonsistensi visual.</p>
+                    <p>Secara ringkas, Tailwind CSS merupakan kerangka kerja yang andal guna mendorong efisiensi waktu pengerjaan proyek serta menghasilkan kode dasar yang sangat rapi untuk proses pemeliharaan jangka panjang.</p>
+                `
+            },
+            'lifestyle-1': {
+                title: 'Strategi Efektif Bagi Pengembang untuk Menghindari Kejenuhan Kerja (Burnout)',
+                category: 'Manajemen',
+                date: '05 Mei 2026',
+                readtime: '6 Mins Read',
+                bannerGradient: 'from-amber-950 via-orange-950 to-red-950',
+                content: `
+                    <p>Menghabiskan waktu berjam-jam menganalisis baris program di depan monitor merupakan tantangan tersendiri bagi seorang profesional IT. Apabila kondisi ini tidak didukung dengan pola pengelolaan energi yang tepat, pengembang rentan mengalami sindrom kejenuhan kerja yang menurunkan tingkat produktivitas harian.</p>
+                    <p>Berikut adalah beberapa strategi preventif yang rutin saya terapkan guna menjaga performa kerja tetap optimal:</p>
+                    <ul class="list-disc pl-5 space-y-2 my-4">
+                        <li><strong>Teknik Pomodoro:</strong> Membiasakan durasi kerja fokus selama 25 menit yang diiringi jeda relaksasi singkat selama 5 menit untuk meredakan ketegangan fisik.</li>
+                        <li><strong>Penggunaan Proteksi Radiasi:</strong> Mengaktifkan fitur filter cahaya biru pada perangkat layar kerja guna mengurangi beban ketegangan pada saraf visual mata.</li>
+                        <li><strong>Menyeimbangkan Konsumsi Nutrisi:</strong> Memilih jenis asupan makanan sehat dan menghindari asupan kafein berlebih di atas paruh hari agar kualitas istirahat di malam hari tetap terjaga dengan baik.</li>
+                    </ul>
+                    <p>Keberhasilan seorang pengembang sejati tidak hanya diukur dari kuantitas penulisan baris program, melainkan dari kedisiplinan mengelola keharmonisan antara profesionalitas kerja, gaya hidup sehat, dan relasi sosial.</p>
+                `
+            },
+            'gaming-1': {
+                title: 'Pengaruh Stimulasi Motorik Halus Terhadap Peningkatan Kecepatan Mengetik',
+                category: 'Produktif',
+                date: '28 April 2026',
+                readtime: '5 Mins Read',
+                bannerGradient: 'from-cyan-950 via-blue-950 to-indigo-950',
+                content: `
+                    <p>Banyak kalangan menilai bahwa aktivitas gim interaktif cenderung kurang bernilai manfaat bagi sektor produktivitas. Namun, dalam konteks teknis di mana kecepatan eksekusi ketikan di atas papan keyboard sangat krusial, terdapat korelasi ilmiah yang cukup menarik.</p>
+                    <p>Dari pengamatan pribadi, refleks koordinasi jari jemari ketika mengaktifkan pintasan di lingkungan Integrated Development Environment (IDE) seperti VS Code (misalnya Ctrl+D, Alt+Shift, atau pemilihan multi-kursor) mengalami peningkatan refleks motorik yang signifikan semenjak saya melatih ketangkasan menggunakan gim taktis berskala cepat.</p>
+                    <h4 class="font-display font-bold text-white text-base mt-4">Optimalisasi Memori Otot (Muscle Memory)</h4>
+                    <p>Stimulasi motorik yang terbiasa memproses visual secara instan dan mengirimkan impuls koordinasi ke saraf ujung jari sangat membantu dalam pemetaan tombol keyboard tanpa visualisasi langsung (touch typing). Peningkatan kecepatan mengetik ini berdampak positif pada efisiensi penyusunan baris kode digital sehari-hari.</p>
+                `
+            }
+        };
+
+        // Mock Storage for guestbook
+        let guestbookData = [];
+
+        // App Initializations on window load
+        window.onload = function() {
+            initGuestbook();
+            showToast("Selamat datang di portofolio resmi Faiz!", "success");
+        };
+
+        // Toggle Mobile Navigation
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        document.getElementById('menu-toggle').addEventListener('click', toggleMobileMenu);
+
+        // Vibes/Theme Customizer Core Logic
+        function changeVibes(themeKey) {
+            const config = vibesConfigs[themeKey];
+            if (!config) return;
+
+            // 1. Update Vibes Selector UI
+            const indicator = document.getElementById('vibes-indicator');
+            const text = document.getElementById('current-vibes-text');
+            
+            // Remove previous color classes
+            indicator.className = "w-2.5 h-2.5 rounded-full animate-pulse";
+            if (themeKey === 'cyber') indicator.classList.add('bg-purple-500');
+            if (themeKey === 'lime') indicator.classList.add('bg-emerald-500');
+            if (themeKey === 'sunset') indicator.classList.add('bg-orange-500');
+
+            text.innerText = config.name;
+
+            // 2. Dynamic logo dot
+            const logoDot = document.getElementById('logo-dot');
+            logoDot.className = "transition-all " + config.logoDotClass;
+
+            const logoIcon = document.getElementById('logo-icon');
+            logoIcon.className = `w-10 h-10 rounded-xl bg-gradient-to-tr ${config.primaryGradients[0]} ${config.primaryGradients[1]} flex items-center justify-center font-display font-extrabold text-xl shadow-lg group-hover:scale-105 transition-all`;
+
+            // 3. Status Dot on Hero
+            const statusDot = document.getElementById('status-dot');
+            statusDot.className = "relative inline-flex rounded-full h-2 w-2 " + config.statusDotClass;
+
+            // 4. Highlight Gradients on Hero
+            const heroName = document.getElementById('hero-name');
+            heroName.className = "transition-all " + config.accentColorClass;
+
+            // 5. Hero CTA Gradients
+            const heroCta = document.getElementById('cta-primary');
+            heroCta.className = `w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r ${config.primaryGradients[0]} ${config.primaryGradients[1]} font-bold hover:opacity-90 hover:scale-[1.02] shadow-lg active:scale-95 transition-all text-center flex items-center justify-center gap-2`;
+
+            // 6. Visual glow inside Hero
+            const visualGlow = document.getElementById('visual-glow');
+            visualGlow.className = `absolute inset-0 bg-gradient-to-tr ${config.primaryGradients[0]} ${config.primaryGradients[1]} rounded-3xl rotate-6 opacity-40 blur-lg group-hover:rotate-12 transition-all duration-500`;
+
+            const visualIcon = document.getElementById('visual-icon');
+            visualIcon.className = `fa-solid fa-laptop-code ${config.accentColorClass} text-4xl group-hover:rotate-12 transition-transform duration-500`;
+
+            // Code block highlighter text colors
+            const codeHighlight = document.getElementById('hero-code-block');
+            if (themeKey === 'cyber') {
+                codeHighlight.innerHTML = `<span class="text-zinc-500">const</span> dev = { <span class="pl-2 block">status: <span class="text-green-400">"Aktif"</span>,</span> <span class="pl-2 block">fokus: <span class="text-cyan-400">"React & UI/UX Modern"</span></span> };`;
+            } else if (themeKey === 'lime') {
+                codeHighlight.innerHTML = `<span class="text-zinc-500">const</span> dev = { <span class="pl-2 block">status: <span class="text-emerald-400">"Sistem Hijau"</span>,</span> <span class="pl-2 block">fokus: <span class="text-blue-400">"Struktur Logika"</span></span> };`;
+            } else {
+                codeHighlight.innerHTML = `<span class="text-zinc-500">const</span> dev = { <span class="pl-2 block">status: <span class="text-orange-400">"Mode Senja"</span>,</span> <span class="pl-2 block">fokus: <span class="text-yellow-400">"Estetika Visual"</span></span> };`;
+            }
+
+            // 7. Update section headings accent colors
+            document.getElementById('skills-tag').className = `text-xs font-bold uppercase tracking-widest transition-all ${config.tagClass}`;
+            document.getElementById('skills-heading').className = `transition-all ${config.accentColorClass}`;
+            
+            document.getElementById('xp-tag').className = `text-xs font-bold uppercase tracking-widest transition-all ${config.tagClass}`;
+            document.getElementById('xp-heading').className = `transition-all ${config.accentColorClass}`;
+            
+            document.getElementById('blog-tag').className = `text-xs font-bold uppercase tracking-widest transition-all ${config.tagClass}`;
+            document.getElementById('blog-heading').className = `transition-all ${config.accentColorClass}`;
+            
+            document.getElementById('contact-tag').className = `text-xs font-bold uppercase tracking-widest transition-all ${config.tagClass}`;
+            document.getElementById('contact-heading').className = `transition-all ${config.accentColorClass}`;
+
+            // Update Progress bars to match active accent
+            const progressBars = ['progress-html', 'progress-js', 'progress-react', 'progress-git'];
+            progressBars.forEach(barId => {
+                const bar = document.getElementById(barId);
+                if (bar) {
+                    bar.className = `bg-gradient-to-r ${config.primaryGradients[0]} ${config.primaryGradients[1]} h-full rounded-full`;
+                }
+            });
+
+            // Update Timeline Dot styles dynamically
+            const dots = document.querySelectorAll('.timeline-dot');
+            dots.forEach(dot => {
+                if (themeKey === 'cyber') dot.className = `absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-darkBg shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-all duration-300 timeline-dot`;
+                if (themeKey === 'lime') dot.className = `absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-darkBg shadow-[0_0_15px_rgba(16,185,129,0.5)] group-hover:scale-125 transition-all duration-300 timeline-dot`;
+                if (themeKey === 'sunset') dot.className = `absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-orange-500 border-4 border-darkBg shadow-[0_0_15px_rgba(249,115,22,0.5)] group-hover:scale-125 transition-all duration-300 timeline-dot`;
+            });
+
+            // Update Active Filter styling dynamically if active
+            const activeFilter = document.querySelector('#blog-filters button.from-purple-600');
+            if (activeFilter) {
+                activeFilter.className = `px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r ${config.primaryGradients[0]} ${config.primaryGradients[1]} text-white transition-all shadow-md`;
+            }
+
+            // Blobs backgrounds
+            document.getElementById('blob-1').className = `absolute top-1/4 left-10 w-72 h-72 md:w-96 md:h-96 rounded-full ${config.blobs[0]} blur-[100px] -z-10 animate-pulse transition-all duration-1000`;
+            document.getElementById('blob-2').className = `absolute bottom-1/4 right-10 w-72 h-72 md:w-96 md:h-96 rounded-full ${config.blobs[1]} blur-[120px] -z-10 animate-pulse delay-700 transition-all duration-1000`;
+
+            showToast(`Tema visual berhasil diubah menjadi ${config.name}! ✨`, "info");
+        }
+
+        // Skill Matcher Mini Tool logic
+        function matchSkill(type) {
+            const resultBox = document.getElementById('skill-match-result');
+            const resultText = document.getElementById('skill-match-text');
+            
+            // Activate button style toggle
+            const buttons = document.querySelectorAll('.skill-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white', 'border-purple-500');
+                btn.classList.add('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+            });
+
+            // Highlight chosen button
+            event.currentTarget.classList.remove('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+            event.currentTarget.classList.add('bg-purple-600', 'text-white', 'border-purple-500');
+
+            let recommendation = "";
+            if (type === 'landing') {
+                recommendation = "Gunakan kombinasi <strong>React + Tailwind CSS + Vite</strong> untuk melahirkan landing page ultra-responsif, optimal di mesin pencarian (SEO), serta memiliki performa visual terbaik.";
+            } else if (type === 'webapp') {
+                recommendation = "Gunakan teknologi <strong>Next.js (App Router) + TypeScript</strong> serta implementasi state management yang terisolasi demi menjamin efisiensi pertukaran data waktu nyata (real-time).";
+            } else if (type === 'ecommerce') {
+                recommendation = "Gunakan arsitektur <strong>React + Tailwind + Headless CMS</strong> guna mempermudah sinkronisasi stok produk secara dinamis serta pengamanan transaksi finansial.";
+            }
+
+            resultText.innerHTML = recommendation;
+            resultBox.classList.remove('hidden');
+            resultBox.classList.add('animate-scale-up');
+        }
+
+        // Blog Grid Filter Logic
+        function filterBlog(category) {
+            const cards = document.querySelectorAll('.blog-card');
+            const buttons = document.querySelectorAll('#blog-filters button');
+
+            // Find current active vibes configs to apply correct color schema
+            const activeVibeText = document.getElementById('current-vibes-text').innerText;
+            let currentGradient = 'from-purple-600 to-pink-500';
+            if (activeVibeText === 'Matrix') currentGradient = 'from-emerald-600 to-blue-500';
+            if (activeVibeText === 'Retro') currentGradient = 'from-orange-500 to-yellow-500';
+
+            // Reset all buttons to default look
+            buttons.forEach(btn => {
+                btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-all";
+            });
+
+            // Set current active button styles
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.className = `px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r ${currentGradient} text-white transition-all shadow-md`;
+            }
+
+            // Show / Hide Cards
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    card.classList.add('animate-scale-up');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('animate-scale-up');
+                }
+            });
+        }
+
+        // Open Blog Popup Modal
+        function openBlogModal(blogId) {
+            const post = blogDb[blogId];
+            if (!post) return;
+
+            document.getElementById('modal-category').innerText = post.category;
+            document.getElementById('modal-title').innerText = post.title;
+            document.getElementById('modal-date').innerText = post.date;
+            document.getElementById('modal-readtime').innerText = post.readtime;
+            document.getElementById('modal-body').innerHTML = post.content;
+            
+            // Banner color adjustment
+            const banner = document.getElementById('modal-banner');
+            banner.className = `h-48 sm:h-60 w-full bg-gradient-to-r ${post.bannerGradient} flex items-center justify-center relative`;
+
+            const modal = document.getElementById('blog-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // stop background scroll
+        }
+
+        function closeBlogModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = ''; // allow scroll again
+        }
+
+        // Close modal when clicking outside content area
+        window.onclick = function(event) {
+            const modal = document.getElementById('blog-modal');
+            if (event.target === modal) {
+                closeBlogModal();
+            }
+        };
+
+        // Guestbook Core Functionality (Local Storage backed)
+        function initGuestbook() {
+            const stored = localStorage.getItem('guestbook_entries');
+            if (stored) {
+                guestbookData = JSON.parse(stored);
+            } else {
+                // Populate with some cool mock entries if empty
+                guestbookData = [
+                    { name: "Roy Hendrawan", status: "Web Developer", message: "Kombinasi skema warna gelap dan aksen neon sangat serasi di mata serta memiliki tata letak kode yang rapi.", date: "24 Mei 2026" },
+                    { name: "Siska Amelia", status: "Siswa/Mahasiswa", message: "Portofolio yang luar biasa informatif. Desain interaktifnya mempermudah dalam pemahaman riwayat kompetensi.", date: "15 Mei 2026" }
+                ];
+                localStorage.setItem('guestbook_entries', JSON.stringify(guestbookData));
+            }
+            renderGuestbook();
+        }
+
+        function renderGuestbook() {
+            const list = document.getElementById('guestbook-list');
+            const counter = document.getElementById('guestbook-counter');
+            const emptyState = document.getElementById('guestbook-empty-state');
+
+            counter.innerText = `${guestbookData.length} Pesan Masuk`;
+
+            if (guestbookData.length === 0) {
+                emptyState.style.display = 'block';
+                list.innerHTML = '';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            list.innerHTML = guestbookData.map(entry => `
+                <div class="bg-zinc-950/60 border border-zinc-800/80 rounded-2xl p-4 space-y-2 animate-scale-up">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-sm text-white">${escapeHtml(entry.name)}</span>
+                            <span class="text-[9px] bg-zinc
